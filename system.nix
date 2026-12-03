@@ -247,16 +247,16 @@
   services.power-profiles-daemon.enable = true;
   services.upower.enable = true;
 
-  services.ollama = {
+  services.llama-cpp = {
     enable = true;
-    package = pkgs.ollama-vulkan;
-    # Optional: preload models, see https://ollama.com/library
-    loadModels = settings.localOllamaModels;
-    syncModels = true;
-    environmentVariables = {
-        OLLAMA_CONTEXT_LENGTH = "128000"; # any less is not useful for agentic
-    };
-  };
+    package = pkgs.llama-cpp-cuda;
+
+    settings = {
+      host = "localhost";
+      port = 11431;
+      models-preset = pkgs.writeText "llama-cpp-models-preset.ini" settings.llamaCppPreset;
+     };
+   };
 
   services.pcscd.enable = true;
   programs.gnupg.agent = {

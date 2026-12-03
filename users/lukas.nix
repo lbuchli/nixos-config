@@ -183,24 +183,18 @@
             value = { name = item; };
           }) settings.llmhubModels);
         };
-        local-ollama = {
+        local-llama-cpp = {
           npm = "@ai-sdk/openai-compatible";
-          name = "Ollama (local)";
+          name = "llama.cpp (local)";
           options = {
             baseURL = "http://localhost:11434/v1";
-            models = settings.localOllamaModels;
           };
-          models = builtins.listToAttrs (map (item: {
-              name = item;
-              value = { name = item; };
-          }) settings.localOllamaModels);
         };
         llama-cpp-at-home = {
           npm = "@ai-sdk/openai-compatible";
           name = "llama.cpp (at home)";
           options = {
             baseURL = "http://172.16.10.166:8080/v1";
-            models = settings.localOllamaModels;
           };
           models = builtins.listToAttrs (map (item: {
               name = item;

@@ -5,6 +5,19 @@
   hasProprietaryNvidiaDrivers = { default = false; ifs = true; };
   usesZramSwap = { default = true; };
   hasDemoUser = { default = false; dubbo = true; };
-  localOllamaModels = { default = [ "bonsai-2:9b" "gemma4:e4b" ]; ifs = [ "bonsai-2:9b" "gemma4:e4b" "gemma4:12b" ]; };
   llmhubModels = { default = [ "best-code" "best-chat" "best-reasoning" "Qwen3.8-Flash-Next" ]; ifs = [ "best-code" "best-chat" "best-reasoning" "Qwen3.8-Flash-Next" "claude" ]; };
+  llamaCppPreset = {
+    default = "";
+    ifs = ''
+    [Flint-1.1]
+    hf-repo = unsloth/flint-v1.1-GGUF
+    hf-file = flint-v1.1-UD-Q2_K_XL.gguf
+    alias = unsloth/flint-v1.1-GGUF
+    temp = 1.0
+    repeat-penalty = 1.05
+    top-p = 0.95
+    top-k = 20
+    ctx-size = 256000
+    '';
+  };
 })
