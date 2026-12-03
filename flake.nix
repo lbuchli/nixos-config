@@ -2,6 +2,7 @@
   description = "System configuration flake";
 
   inputs = {
+    self.submodules = true;
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     home-manager = {
       url = "github:nix-community/home-manager/master";
@@ -19,7 +20,7 @@
     };
 
     doom-emacs = {
-      url = "github:doomemacs/core?submodules=1";
+      url = "github:doomemacs/core";
       flake = false;
     };
   };

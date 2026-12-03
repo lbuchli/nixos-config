@@ -195,12 +195,24 @@
               value = { name = item; };
           }) settings.localOllamaModels);
         };
+        llama-cpp-at-home = {
+          npm = "@ai-sdk/openai-compatible";
+          name = "llama.cpp (at home)";
+          options = {
+            baseURL = "http://172.16.10.166:8080/v1";
+            models = settings.localOllamaModels;
+          };
+          models = builtins.listToAttrs (map (item: {
+              name = item;
+              value = { name = item; };
+          }) [ "unsloth/LFM2.5-8B-A1B-GGUF" "unsloth/Qwen3-Coder-Next" ]);
+        };
       };
       mcp = {
         playwright = {
           type = "remote";
           url = "http://localhost:8931/mcp";
-          enabled = true;
+          enabled = false; # can be enabled manually.
         };
       };
       autoupdate = false;
