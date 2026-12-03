@@ -7,10 +7,7 @@ let
       hasProprietaryNvidiaDrivers = { default = false; ifs = true; };
       usesZramSwap = { default = true; };
       hasDemoUser = { default = false; dubbo = true; };
-      llmhubModels = {
-        default = [ "best-code" "best-chat" "best-reasoning" "Qwen3.8-Flash-Next" ];
-        ifs = [ "best-code" "best-chat" "best-reasoning" "Qwen3.8-Flash-Next" "claude" ];
-      };
+      llmhubModels = { default = [ "best-code" ]; };
       llamaCppPackage = { default = pkgs.llama-cpp; ifs = pkgs.llama-cpp-cuda; };
       llamaCppPreset = {
         default = "";

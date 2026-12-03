@@ -170,11 +170,12 @@
     };
     settings = { # schema: https://opencode.ai/docs/config/
       lsp = true;
+      plugin = [ "opencode-models-discovery@2.3.1" ];
       provider = {
         llmhub = {
           npm = "@ai-sdk/openai-compatible";
           name = "IFS LLMHub";
-          options = {
+          settings = {
             baseURL = "https://api.llmhub.infs.ai/v1";
             apiKey = "{file:~/nixos-secrets/llmhub}";
           };
@@ -188,6 +189,10 @@
           name = "llama.cpp (local)";
           options = {
             baseURL = "http://localhost:11434/v1";
+            modelsDiscovery = {
+              enabled = true;
+              smmartModelName = true;
+            };
           };
         };
         llama-cpp-at-home = {
@@ -195,11 +200,11 @@
           name = "llama.cpp (at home)";
           options = {
             baseURL = "http://172.16.10.166:8080/v1";
+            modelsDiscovery = {
+              enabled = true;
+              smmartModelName = true;
+            };
           };
-          models = builtins.listToAttrs (map (item: {
-              name = item;
-              value = { name = item; };
-          }) [ "unsloth/LFM2.5-8B-A1B-GGUF" "unsloth/Qwen3-Coder-Next" ]);
         };
       };
       mcp = {
