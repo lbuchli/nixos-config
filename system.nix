@@ -249,11 +249,11 @@
 
   services.llama-cpp = {
     enable = true;
-    package = pkgs.llama-cpp-cuda;
+    package = settings.llamaCppPackage;
 
     settings = {
       host = "localhost";
-      port = 11431;
+      port = 11434;
       models-preset = pkgs.writeText "llama-cpp-models-preset.ini" settings.llamaCppPreset;
      };
    };

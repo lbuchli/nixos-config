@@ -26,30 +26,27 @@
   };
 
   outputs = { self, nixpkgs, home-manager, fenix, noctalia, ... }@inputs: {
-    nixosConfigurations = let 
+    nixosConfigurations = let
       hosts = [ "dubbo" "ifs" ];
-      config = hostname: let
-        settings = import ./settings.nix { inherit hostname; };
-      in {
+      config = hostname: {
         ${hostname} = nixpkgs.lib.nixosSystem {
-          specialArgs = { inherit hostname; inherit settings; inherit (inputs) fenix; };
+          specialArgs = { inherit hostname; inherit (inputs) fenix; };
           modules = [
             ./hardware/${hostname}.nix
+            ./settings.nix
             ./system.nix
-            home-manager.nixosModules.home-manager {
+            home-manager.nixosModules.home-manager
+            {
               home-manager = {
                 useUserPackages = true;
                 backupFileExtension = "backup";
-                users = {
-                    lukas = import ./users/lukas.nix { inherit hostname; inherit settings; inherit (inputs) noctalia doom-emacs; };
-                } // nixpkgs.lib.optionalAttrs settings.hasDemoUser {
-                    demo = import ./users/demo.nix;
-                };
+                extraSpecialArgs = { inherit hostname; inherit (inputs) noctalia doom-emacs; };
+                users.lukas = import ./users/lukas.nix;
               };
             }
-          ] ++ nixpkgs.lib.optional settings.hasProprietaryNvidiaDrivers ./topics/proprietary-nvidia-driver.nix;
+          ];
         };
       };
-    in nixpkgs.lib.mergeAttrsList (map config hosts); 
+    in nixpkgs.lib.mergeAttrsList (map config hosts);
   };
 }
