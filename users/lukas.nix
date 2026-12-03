@@ -1,4 +1,4 @@
-{ hostname, settings, noctalia, doom-emacs }: let username = "lukas"; in { config, lib, pkgs, ... }: {
+{ config, lib, pkgs, hostname, settings, noctalia, doom-emacs, ... }: let username = "lukas"; in {
   imports = [
     noctalia.homeModules.default
   ];

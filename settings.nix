@@ -33,7 +33,10 @@ in {
   # Makes `settings` available as a top-level argument `{ settings, ... }:` in all NixOS modules
   _module.args.settings = settings;
 
-  home-manager.users = lib.mkIf settings.hasDemoUser {
-    demo = import ./users/demo.nix;
+  home-manager = {
+    extraSpecialArgs = { inherit settings; };
+    users = lib.mkIf settings.hasDemoUser {
+      demo = import ./users/demo.nix;
+    };
   };
 }
