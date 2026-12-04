@@ -287,6 +287,95 @@
 
   programs.nix-ld.enable = true;
 
+  # connect to wireguard vpn
+  #
+  services.resolved = {
+    enable = true;
+  };
+  networking.firewall.allowedUDPPorts = [ 51820 ];
+  networking.firewall.checkReversePath = "loose";
+  networking.useNetworkd = true;
+  systemd.network = {
+    enable = true;
+
+    networks."50-wg0" = {
+      matchConfig.Name = "wg0";
+      domains = [ "~." ];
+      networkConfig = {
+        DNSDefaultRoute = true;
+      };
+      address = [
+        "172.16.11.6/32"
+        "2a02:168:5a10:2400::5/128"
+      ];
+      dns = [
+        "172.16.10.66"
+        "172.16.10.1"
+        "2a02:168:5a10:1400:1:1:1:66"
+        "2a02:168:5a10:1400:1:1:1:1"
+      ];
+      routingPolicyRules = [
+        # rule 1: redirect traffic
+        {
+          # apply rule to both v4 and v6
+          Family = "both";
+
+          # For all packets *not* marked with 42 (i.e. all non-wireguard/normal traffic),
+          InvertRule = true;
+          FirewallMark = 42;
+
+          # (... continued) we specify that the routing table 1000 must be used
+          # (which is the wireguard routing table). This rule routes all traffic through wireguard.
+          # inside routingPolicyRules section is called Table, not RouteTable
+          Table = 1000;
+
+          # this routing policy rule has a lower priority (10) than
+          # endpoint exclusion rule (5).
+          Priority = 10;
+        }
+
+
+        # rule 2: exclude endpoint ip
+        {
+          # Use a routing policy rule to exclude the endpoint IP address,
+          # so that wireguard can still connect to it.
+          # it has a higher priority (5) than (10).
+
+          # We exempt our endpoint with a higher priority by routing it
+          # through the main table (Table=main is default).
+          To = "2a01::1/128";
+          Priority = 5;
+        }
+      ];
+    };
+
+    netdevs."50-wg0" = {
+      netdevConfig = {
+        Kind = "wireguard";
+        Name = "wg0";
+      };
+
+      wireguardConfig = {
+        ListenPort = 51820;
+        PrivateKeyFile = "/home/lukas/nixos-secrets/wireguard-private.key";
+        FirewallMark = 42;
+      };
+      wireguardPeers = [
+        {
+          # laptop wg conf
+          PublicKey = "mHjwzsWXMmEogpc98n17//bkegfEpOOtUxMDnZC4xUQ=";
+          AllowedIPs = [
+            "0.0.0.0/0"
+            "::/0"
+          ];
+          Endpoint = "loc.ludit.ch:51850";
+          RouteTable = 1000;
+          PersistentKeepalive = 60;
+        }
+      ];
+    };
+  };
+
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
   # networking.firewall.allowedUDPPorts = [ ... ];
