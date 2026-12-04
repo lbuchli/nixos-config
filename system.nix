@@ -322,6 +322,7 @@
             "::/0"
           ];
           endpoint = "loc.ludit.ch:51850";
+          persistentKeepalive = 60;
         }
       ];
     };
