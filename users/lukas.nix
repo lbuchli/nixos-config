@@ -29,39 +29,11 @@ in {
     goose-wrapped
   ];
 
-  xdg.desktopEntries.goose = {
-    name = "Goose";
-    genericName = "AI Agent Interface";
-    comment = "Goose Desktop (sandboxed with nono)";
-    exec = "${goose-wrapped}/bin/goose-desktop %U";
-    icon = "${pkgs.goose-desktop}share/icons/hicolor/256x256/apps/goose-desktop.png";
-    terminal = false;
-    categories = [ "Development" "Utility" ];
-    startupNotify = true;
-  };
-
-  home.activation.copyGooseConfig = let
-    gooseCfg = (pkgs.formats.yaml { }).generate "goose-config.yaml" {
-      GOOSE_MODE = "approve";
-      GOOSE_PROVIDER = "custom_llmhub";
-      GOOSE_MODEL = "best-code";
-      GOOSE_TELEMETRY_OFF = true;
-      extensions = {
-        developer = {
-          enabled = true;
-          name = "developer";
-          type = "builtin";
-        };
-        playwright = {
-          enabled = false;
-          name = "playwright";
-          type = "streamable_http";
-          uri = "http://localhost:8931/mcp";
-        };
-      };
-    };
-  in lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    install -Dm644 "${gooseCfg}" "$HOME/.config/goose/config.yaml"
+  home.activation.copyGooseConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    mkdir -p "$HOME/.local/share/goose"
+    mkdir -p "$HOME/.local/state/goose"
+    mkdir -p "$HOME/.config/goose"
+    cp -r --no-preserve=mode "${../configs/goose}/." "$HOME/.config/goose"
   '';
 
   home = {
@@ -108,7 +80,7 @@ in {
         fi
       '';
     };
-  }] ++ */ map link [ "doom" "goose" "niri" "zed" ]);
+  }] ++ */ map link [ "doom" "niri" "zed" ]);
 
   programs.noctalia = import ../configs/niri-noctalia.nix { inherit username; };
   # wallpaper from https://unsplash.com/photos/aerial-view-of-pine-trees-in-mist-OYFHT4X5isg

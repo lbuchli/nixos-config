@@ -1,14 +1,36 @@
 {
   "name": "custom_llmhub",
   "engine": "openai",
-  "display_name": "IFS LLMHub",
-  "description": "IFS LLMHub OpenAI-compatible provider",
+  "display_name": "LLMHub",
+  "description": "Custom LLMHub provider",
   "api_key_env": "LLMHUB_API_KEY",
-  "base_url": "https://api.llmhub.infs.ai/v1/chat/completions",
+  "base_url": "https://api.llmhub.infs.ai/v1",
   "models": [
     {
-      "name": "best-chat"
+      "name": "best-code",
+      "context_limit": null,
+      "input_token_cost": null,
+      "output_token_cost": null,
+      "currency": null,
+      "supports_cache_control": null,
+      "reasoning": false
     }
   ],
-  "supports_streaming": true
+  "headers": null,
+  "session_id_header_override": null,
+  "timeout_seconds": null,
+  "supports_streaming": true,
+  "requires_auth": true,
+  "catalog_provider_id": null,
+  "base_path": null,
+  "env_vars": null,
+  "auth": null,
+  "dynamic_models": null,
+  "skip_canonical_filtering": false,
+  "model_doc_link": null,
+  "setup_steps": [],
+  "toolshim": false,
+  "preserves_thinking": true,
+  "emit_clear_thinking": false,
+  "setup": null
 }
