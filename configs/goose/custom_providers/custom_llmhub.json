@@ -1,0 +1,14 @@
+{
+  "name": "custom_llmhub",
+  "engine": "openai",
+  "display_name": "IFS LLMHub",
+  "description": "IFS LLMHub OpenAI-compatible provider",
+  "api_key_env": "LLMHUB_API_KEY",
+  "base_url": "https://api.llmhub.infs.ai/v1/chat/completions",
+  "models": [
+    {
+      "name": "best-chat"
+    }
+  ],
+  "supports_streaming": true
+}

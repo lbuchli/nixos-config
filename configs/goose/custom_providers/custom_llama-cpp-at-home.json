@@ -1,0 +1,9 @@
+{
+  "name": "custom_llama-cpp-at-home",
+  "engine": "openai",
+  "display_name": "llama.cpp (at home)",
+  "description": "Remote home llama.cpp server",
+  "api_key_env": "",
+  "base_url": "http://172.16.10.166:8080/v1/chat/completions",
+  "supports_streaming": true
+}

@@ -1,0 +1,9 @@
+{
+  "name": "custom_local-llama-cpp",
+  "engine": "openai",
+  "display_name": "llama.cpp (local)",
+  "description": "Local llama.cpp server",
+  "api_key_env": "",
+  "base_url": "http://localhost:11434/v1/chat/completions",
+  "supports_streaming": true
+}

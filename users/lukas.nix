@@ -1,4 +1,8 @@
-{ config, lib, pkgs, hostname, settings, noctalia, doom-emacs, ... }: let username = "lukas"; in {
+{ config, lib, pkgs, hostname, settings, noctalia, doom-emacs, ... }:
+let
+  username = "lukas";
+  goose-wrapped = import ../recipes/goose.nix { inherit pkgs; };
+in {
   imports = [
     noctalia.homeModules.default
   ];
@@ -21,7 +25,44 @@
     # opencode dependencies
     nono
     playwright-mcp
+
+    goose-wrapped
   ];
+
+  xdg.desktopEntries.goose = {
+    name = "Goose";
+    genericName = "AI Agent Interface";
+    comment = "Goose Desktop (sandboxed with nono)";
+    exec = "${goose-wrapped}/bin/goose-desktop %U";
+    icon = "${pkgs.goose-desktop}share/icons/hicolor/256x256/apps/goose-desktop.png";
+    terminal = false;
+    categories = [ "Development" "Utility" ];
+    startupNotify = true;
+  };
+
+  home.activation.copyGooseConfig = let
+    gooseCfg = (pkgs.formats.yaml { }).generate "goose-config.yaml" {
+      GOOSE_MODE = "approve";
+      GOOSE_PROVIDER = "custom_llmhub";
+      GOOSE_MODEL = "best-code";
+      GOOSE_TELEMETRY_OFF = true;
+      extensions = {
+        developer = {
+          enabled = true;
+          name = "developer";
+          type = "builtin";
+        };
+        playwright = {
+          enabled = false;
+          name = "playwright";
+          type = "streamable_http";
+          uri = "http://localhost:8931/mcp";
+        };
+      };
+    };
+  in lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    install -Dm644 "${gooseCfg}" "$HOME/.config/goose/config.yaml"
+  '';
 
   home = {
     sessionVariables = {
@@ -67,7 +108,7 @@
         fi
       '';
     };
-  }] ++ */ map link [ "doom" "niri" "zed" ]);
+  }] ++ */ map link [ "doom" "goose" "niri" "zed" ]);
 
   programs.noctalia = import ../configs/niri-noctalia.nix { inherit username; };
   # wallpaper from https://unsplash.com/photos/aerial-view-of-pine-trees-in-mist-OYFHT4X5isg
@@ -175,7 +216,7 @@
         llmhub = {
           npm = "@ai-sdk/openai-compatible";
           name = "IFS LLMHub";
-          settings = {
+          options = {
             baseURL = "https://api.llmhub.infs.ai/v1";
             apiKey = "{file:~/nixos-secrets/llmhub}";
           };
