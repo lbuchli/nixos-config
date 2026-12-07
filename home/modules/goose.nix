@@ -27,9 +27,11 @@ in
 {
   home.packages = [ goose ];
 
-  # goose rewrites its config, so it must be a copy rather than a symlink
+  # goose rewrites its config, so it must be a copy rather than a symlink;
+  # --remove-destination replaces leftover store symlinks from older generations
+  # instead of writing through them into the read-only store
   home.activation.gooseConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     run mkdir -p "$HOME/.config/goose" "$HOME/.local/share/goose" "$HOME/.local/state/goose"
-    run cp -r --no-preserve=mode ${../../configs/goose}/. "$HOME/.config/goose"
+    run cp -r --no-preserve=mode --remove-destination ${../../configs/goose}/. "$HOME/.config/goose"
   '';
 }
