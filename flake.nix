@@ -25,28 +25,46 @@
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, fenix, noctalia, ... }@inputs: {
-    nixosConfigurations = let
-      hosts = [ "dubbo" "ifs" ];
-      config = hostname: {
-        ${hostname} = nixpkgs.lib.nixosSystem {
-          specialArgs = { inherit hostname; inherit (inputs) fenix; };
-          modules = [
-            ./hardware/${hostname}.nix
-            ./settings.nix
-            ./system.nix
-            home-manager.nixosModules.home-manager
-            {
-              home-manager = {
-                useUserPackages = true;
-                backupFileExtension = "backup";
-                extraSpecialArgs = { inherit hostname; inherit (inputs) noctalia doom-emacs; };
-                users.lukas = import ./users/lukas.nix;
-              };
-            }
-          ];
+  outputs =
+    {
+      self,
+      nixpkgs,
+      home-manager,
+      fenix,
+      noctalia,
+      doom-emacs,
+      ...
+    }@inputs:
+    {
+      nixosConfigurations =
+        let
+          mkHost =
+            hostname:
+            nixpkgs.lib.nixosSystem {
+              specialArgs = { inherit hostname fenix; };
+              modules = [
+                ./hosts/${hostname}.nix
+                home-manager.nixosModules.home-manager
+                {
+                  home-manager = {
+                    useUserPackages = true;
+                    backupFileExtension = "backup";
+                    extraSpecialArgs = {
+                      inherit
+                        hostname
+                        fenix
+                        noctalia
+                        doom-emacs
+                        ;
+                    };
+                  };
+                }
+              ];
+            };
+        in
+        {
+          dubbo = mkHost "dubbo";
+          ifs = mkHost "ifs";
         };
-      };
-    in nixpkgs.lib.mergeAttrsList (map config hosts);
-  };
+    };
 }

@@ -1,4 +1,5 @@
-{ pkgs, ... }: pkgs.python3Packages.buildPythonPackage rec {
+{ pkgs, ... }:
+pkgs.python3Packages.buildPythonPackage rec {
   pname = "rmc";
   version = "0.3.0";
 

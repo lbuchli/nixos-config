@@ -1,4 +1,4 @@
-{ username }: {
+{
   enable = true;
   systemd.enable = true;
   settings = {
@@ -11,7 +11,6 @@
 
     wallpaper = {
       enabled = true;
-      default.path = "/home/${username}/wallpaper.jpg";
     };
 
     bar.default = {

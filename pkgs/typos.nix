@@ -1,4 +1,6 @@
-{ pkgs, lib, ... }: with pkgs; rustPlatform.buildRustPackage rec {
+{ pkgs, lib, ... }:
+with pkgs;
+rustPlatform.buildRustPackage rec {
   pname = "typos";
   version = "0.2.5";
 
