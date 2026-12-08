@@ -5,6 +5,7 @@
     ../hardware/dubbo.nix
     ./common.nix
     ../modules/wireguard.nix
+    ../modules/llama-cpp.nix
   ];
 
   wireguard = {
@@ -29,6 +30,21 @@
       endpoint = "loc.ludit.ch:51850";
       persistentKeepalive = 60;
     };
+  };
+
+  llamaCpp = {
+    enable = true;
+    package = pkgs.llama-cpp-vulkan;
+    preset = ''
+      [Gemma4:e2b]
+      hf-repo = google/gemma-4-E2B-it-qat-q4_0-gguf
+      hf-file = gemma-4-E2B_q4_0-it.gguf
+      temp = 1.0
+      repeat-penalty = 1.05
+      top-p = 0.95
+      top-k = 64
+      ctx-size = 128000
+    '';
   };
 
   users.users.lukas = {
