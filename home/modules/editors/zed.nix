@@ -4,5 +4,5 @@
   programs.zed-editor.enable = true;
 
   xdg.configFile."zed/settings.json".source =
-    config.lib.file.mkOutOfStoreSymlink ../../../configs/zed/settings.json;
+    ../../../configs/zed/settings.json;
 }

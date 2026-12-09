@@ -13,10 +13,10 @@
   };
 
   # wallpaper from https://unsplash.com/photos/aerial-view-of-pine-trees-in-mist-OYFHT4X5isg
-  home.file."wallpaper.jpg".source = config.lib.file.mkOutOfStoreSymlink ../../images/wallpaper.jpg;
+  home.file."wallpaper.jpg".source = ../../images/wallpaper.jpg;
 
   xdg.configFile."niri" = {
-    source = config.lib.file.mkOutOfStoreSymlink ../../configs/niri;
+    source = ../../configs/niri;
     recursive = true;
   };
 }

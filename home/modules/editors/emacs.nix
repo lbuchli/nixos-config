@@ -39,7 +39,7 @@
   };
 
   xdg.configFile."doom" = {
-    source = config.lib.file.mkOutOfStoreSymlink ../../../configs/doom;
+    source = ../../../configs/doom;
     recursive = true;
   };
 
