@@ -13,7 +13,16 @@
       "output_token_cost": null,
       "currency": null,
       "supports_cache_control": null,
-      "reasoning": false
+      "reasoning": true
+    },
+    {
+      "name": "best-chat",
+      "context_limit": 1048576,
+      "input_token_cost": null,
+      "output_token_cost": null,
+      "currency": null,
+      "supports_cache_control": null,
+      "reasoning": true
     }
   ],
   "headers": null,

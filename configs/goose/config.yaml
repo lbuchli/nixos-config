@@ -89,6 +89,6 @@ active_provider: custom_llmhub
 providers:
   custom_llmhub:
     enabled: true
-    model: best-code
+    model: best-chat
     configured: true
 GOOSE_MODE: auto
